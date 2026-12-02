@@ -24,6 +24,7 @@ player_num -= 1
 positions = ["First", "Second", "Third", "Last"]
 
 print(f"You are the {order[player_num]} going {positions[player_num]}.")
+player_num = temp
 
 dragon_health = 100
 healer_health = 80
@@ -44,19 +45,39 @@ gnome_skills = ["Basic Attack", "Sleep", "Copy", "Snooze"]
 wizard_skills = ["Basic Attack", "Sleep", "Flame", "Double Damage", "Shield", "Resurrection", "Goodnight"]
 dragon_skills = ["Fire Breath", "Snatch", "Mirror"]
 
-def player_knight(dragon_health,attack_deck,magic_deck,):
+def player_knight(dragon_health,attack_deck,magic_deck,player_health):
     choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
     choice = choice.lower()
-    if choice == "basic attack":
-        attack_deck_length = len(attack_deck)
-        attack = random.randint(0,attack_deck_length)
-        attack -= 1
-        num = attack_deck[attack]
-        dragon_health = dragon_health - num
-        attack_deck.remove(attack)
-        print(f"You swing your sword a the dragon, taking off {num} health.")
-        return dragon_health
+    while True:
+        if choice == "basic attack":
+            attack_deck_length = len(attack_deck)
+            attack = random.randint(0,attack_deck_length)
+            attack -= 1
+            num = attack_deck[attack] + 5
+            dragon_health = dragon_health - num
+            print(f"You swing your sword a the dragon, taking off {num} health.")
+            return dragon_health
+        elif choice == "sleep":
+            print("You skip you turn, healing 5.")
+            player_health += 5
+            return player_health
+        elif choice == "shield":
+            magic_deck_length = len(magic_deck_length)
+            shield_pick = random.randint(0,magic_deck_length)
+            shield_pick -= 1
+            shield = magic_deck[shield_pick]
+            print(f"You got a shield of {shield}.")
+            return shield
+        elif choice == "sneak attack":
+            attack_deck_length = len(attack_deck)
+            attack = random.randint(0,attack_deck_length)
+            attack -= 1
+            num = attack_deck[attack]
 
+        else:
+            choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
+            choice = choice.lower()
+            
 
 
 
