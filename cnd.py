@@ -1,58 +1,70 @@
 import random
 
-roles = ["knight", "wizard", "healer", "gnome"]
+roles = ["Knight", "Wizard", "Healer", "Gnome"]
+order = roles
+random.shuffle(order)
 
-# first = random.randint(0,3)
-# second = random.randint(0,2)
-# third = random.randint(0,1)
-# order = []
-# first_list = roles[first]
-# second_list = roles[second]
-# third_list = roles[third]
+player_num = int(input("Please input which player you would like to be [1/2/3/4]: "))
 
-# if first_list == "knight":
-#     roles.remove("knight")
-#     order.append("knight")
-# elif first_list == "wizard":
-#     roles.remove("wizard")
-#     order.append("wizard")
-# elif first_list == "healer":
-#     roles.remove("healer")
-#     order.append("healer")
-# else:
-#     roles.remove("gnome")
-#     order.append("gnome")
+while True:
+    if player_num == 1:
+        break
+    elif player_num == 2:
+        break
+    elif player_num == 3:
+        break
+    elif player_num == 4:
+        break
+    else:
+        player_num = int(input("Please input a number either 1, 2, 3, or 4. Containing no spaces, (must be a digit): "))
 
-# print(order)
+temp = player_num
+player_num -= 1
 
-# if second_list == "knight":
-#     roles.remove("knight")
-#     order.append("knight")
-# elif second_list == "wizard":
-#     roles.remove("wizard")
-#     order.append("wizard")
-# elif second_list == "healer":
-#     roles.remove("healer")
-#     order.append("healer")
-# else:
-#     roles.remove("gnome")
-#     order.append("gnome")
+positions = ["First", "Second", "Third", "Last"]
 
-# print(order)
+print(f"You are the {order[player_num]} going {positions[player_num]}.")
 
-# if third_list == "knight":
-#     roles.remove("knight")
-#     order.append("knight")
-# elif third_list == "wizard":
-#     roles.remove("wizard")
-#     order.append("wizard")
-# elif third_list == "healer":
-#     roles.remove("healer")
-#     order.append("healer")
-# else:
-#     roles.remove("gnome")
-#     order.append("gnome")
+dragon_health = 100
+healer_health = 80
+knight_health = 70
+gnome_health = 60
+wizard_health = 65
 
-# last = "word"
-# order.append(last)
-# print(order)
+healer_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
+magic_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
+attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
+
+#dice is random.randint(1,6)
+dragon_dice = [10,20,40,16,32,40]
+
+knight_skills = ["Basic Attack", "Sleep", "Shield", "Sneak Attack"]
+healer_skills = ["Basic Attack", "Sleep", "Heal", "Resurrect", "Group Heal", "Slice"]
+gnome_skills = ["Basic Attack", "Sleep", "Copy", "Snooze"]
+wizard_skills = ["Basic Attack", "Sleep", "Flame", "Double Damage", "Shield", "Resurrection", "Goodnight"]
+dragon_skills = ["Fire Breath", "Snatch", "Mirror"]
+
+def player_knight(dragon_health,attack_deck,magic_deck,):
+    choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
+    choice = choice.lower()
+    if choice == "basic attack":
+        attack_deck_length = len(attack_deck)
+        attack = random.randint(0,attack_deck_length)
+        attack -= 1
+        num = attack_deck[attack]
+        dragon_health = dragon_health - num
+        attack_deck.remove(attack)
+        print(f"You swing your sword a the dragon, taking off {num} health.")
+        return dragon_health
+
+
+
+
+
+
+
+while dragon_health > 0:
+    if player_num == 1:
+        pass 
+    else:
+        pass
