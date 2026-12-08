@@ -45,62 +45,82 @@ gnome_skills = ["Basic Attack", "Sleep", "Copy", "Snooze"]
 wizard_skills = ["Basic Attack", "Sleep", "Flame", "Double Damage", "Shield", "Resurrection", "Goodnight"]
 dragon_skills = ["Fire Breath", "Snatch", "Mirror"]
 
-def player_knight(dragon_health,attack_deck,magic_deck,player_health):
+k_attack = 0
+h_attack = 0
+g_attack = 0
+w_attack = 0
+k_shield = 0
+h_shield = 0
+g_shield = 0
+w_shield = 0
+
+p_alive = True
+k_alive = True
+h_alive = True
+g_alive = True
+w_alive = True
+
+def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_alive):
+    k_attack = 0
     choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
     choice = choice.lower()
     while True:
         if choice == "basic attack":
-            attack_deck_length = len(attack_deck)
-            attack = random.randint(0,attack_deck_length)
-            attack -= 1
-            num = attack_deck[attack] + 5
-            attack_deck.remove[attack]
+            if len(attack_deck) <= 0:
+                attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
+            num = attack_deck.pop(random.randrange(len(attack_deck)))
+            num +=  5
             dragon_health = dragon_health - num
             print(f"You swing your sword at the dragon, taking off {num} health.")
             k_attack = num
-            return dragon_health
+            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
         elif choice == "sleep":
-            print("You skip you turn, healing 5.")
             player_health += 5
-            return player_health
+            if player_health > 70:
+                player_health = 70
+            print(f"You skip you turn, healing 5. You are now at {player_health} health.")
+            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
         elif choice == "shield":
-            magic_deck_length = len(magic_deck_length)
-            shield_pick = random.randint(0,magic_deck_length)
-            shield_pick -= 1
-            shield = magic_deck[shield_pick]
-            magic_deck.remove[shield_pick]
-            print(f"You got a shield of {shield}.")
-            return shield
-        elif choice == "sneak attack":
-            attack_deck_length = len(attack_deck)
-            attack = random.randint(0,attack_deck_length)
-            attack -= 1
-            num = attack_deck[attack]
-            attack_deck.remove[attack]
-            if num >= 10:
-                attack_deck_length = len(attack_deck)
-                attack2 = random.randint(0, attack_deck_length)
-                attack2 -= 1
-                num2 = attack_deck[attack2] + 5
-                attack_deck.remove[attack2]
-                attack_deck_length = len(attack_deck)
-                attack25 = random.randint(0, attack_deck_length)
-                attack25 -= 1
-                num2 = attack_deck[attack25]
-                attack_deck.remove[attack25]
-                dragon_health = dragon_health - num2
-                print(f"You sneak behind the dragon, it doesn't notice. You pull out your sword and attack the unaware dragon, dealing {num2} damage.")
-                k_attack = num2
-                return dragon_health
+            if len(magic_deck) <= 0:
+                magic_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
+            if k_shield > 0:
+                temp = k_shield
+                k_shield = magic_deck.pop(random.randrange(len(magic_deck))) 
+                print(f"You got a shield of {k_shield}, making your shield a total of {k_shield + temp}")
+                k_shield += temp
             else:
-                attack_deck_length = len(attack_deck)
-                d_attack = random.randint(0, attack_deck_length)
-                d_attack -= 1
-                num3 = attack_deck[d_attack]
+                k_shield = magic_deck.pop(random.randrange(len(magic_deck)))
+                print(f"You got a shield of {k_shield}.")
+            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+        elif choice == "sneak attack":
+            if len(magic_deck) <= 0:
+                magic_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
+            num1 = magic_deck.pop(random.randrange(len(magic_deck)))
+            if num1 >= 10:
+                if len(attack_deck) <= 0:
+                    attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
+                num2 = attack_deck.pop(random.randrange(len(attack_deck)))
+                num2 += 5
+                if len(attack_deck) <= 0:
+                    attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
+                num2_5 = attack_deck.pop(random.randrange(len(attack_deck)))
+                sum = num2 + num2_5
+                dragon_health = dragon_health - sum
+                print(f"You sneak behind the dragon, it doesn't notice. You pull out your sword and attack the unaware dragon, dealing {sum} damage.")
+                k_attack = sum
+                return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+            else:
+
+                #add shield mechanic here
+
+                if len(attack_deck) <= 0:
+                    attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
+                num3 = attack_deck.pop(random.randrange(len(attack_deck)))
                 player_health -= num3
                 print(f"You sneak behind the dragon. It notices and attacks you instead, dealing {num3} damage to you.")
-                return player_health
-
+                if player_health <= 0:
+                    p_alive = False
+                return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
         else:
             choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
             choice = choice.lower()
@@ -110,8 +130,8 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health):
 
             
 while dragon_health > 0:
-    if player_num == 1:
-        if order[0] == "Knight":
-            player_knight(dragon_health, attack_deck, magic_deck, knight_health)
-    else:
-        pass
+    #if player_num == 1:
+        #if order[0] == "Knight":
+            dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive)
+    #else:
+        #pass
