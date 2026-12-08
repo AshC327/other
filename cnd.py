@@ -111,15 +111,28 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_
                 return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
             else:
 
-                #add shield mechanic here
+                #i think it works
 
                 if len(attack_deck) <= 0:
                     attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
                 num3 = attack_deck.pop(random.randrange(len(attack_deck)))
-                player_health -= num3
-                print(f"You sneak behind the dragon. It notices and attacks you instead, dealing {num3} damage to you.")
-                if player_health <= 0:
-                    p_alive = False
+                s_temp = k_shield 
+                if k_shield > 0:
+                    if s_temp - num3 <= 0:
+                        num3 -= s_temp
+                        player_health -= num3
+                        print(f"Your shield of {k_shield} breaks and the dragon deals {num3} damage. You are now at {player_health} health.")
+                        k_shield = 0
+                    else: 
+                        s_temp -= num3
+                        print(f"Your shield weakens from {k_shield} to {s_temp}")
+                        k_shield = s_temp
+                        player_health -= num3
+                else:
+                    player_health -= num3
+                    print(f"You sneak behind the dragon. It notices and attacks you instead, dealing {num3} damage to you. You are now at {player_health} health.")
+                    if player_health <= 0:
+                        p_alive = False
                 return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
         else:
             choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
@@ -130,8 +143,12 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_
 
             
 while dragon_health > 0:
-    #if player_num == 1:
-        #if order[0] == "Knight":
-            dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive)
-    #else:
-        #pass
+    if player_num == 1:
+        if p_alive == True
+            if order[0] == "Knight":
+                dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive)
+            else:
+                dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive)
+        else:
+    else:
+        pass
