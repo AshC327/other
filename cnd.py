@@ -60,11 +60,14 @@ h_alive = True
 g_alive = True
 w_alive = True
 
-def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_alive):
+def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_alive,k_alive):
     k_attack = 0
-    choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
+    choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]nIf you would like a description, type 'description': ")
     choice = choice.lower()
     while True:
+        if choice == "description":
+            choice = input(f"Now that you know what the moves are, what move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]: ")
+            choice = choice.lower()
         if choice == "basic attack":
             if len(attack_deck) <= 0:
                 attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
@@ -73,13 +76,13 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_
             dragon_health = dragon_health - num
             print(f"You swing your sword at the dragon, taking off {num} health.")
             k_attack = num
-            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive,k_alive
         elif choice == "sleep":
             player_health += 5
             if player_health > 70:
                 player_health = 70
             print(f"You skip you turn, healing 5. You are now at {player_health} health.")
-            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive,k_alive
         elif choice == "shield":
             if len(magic_deck) <= 0:
                 magic_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
@@ -91,7 +94,7 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_
             else:
                 k_shield = magic_deck.pop(random.randrange(len(magic_deck)))
                 print(f"You got a shield of {k_shield}.")
-            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+            return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive,k_alive
         elif choice == "sneak attack":
             if len(magic_deck) <= 0:
                 magic_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
@@ -108,7 +111,7 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_
                 dragon_health = dragon_health - sum
                 print(f"You sneak behind the dragon, it doesn't notice. You pull out your sword and attack the unaware dragon, dealing {sum} damage.")
                 k_attack = sum
-                return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+                return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive,k_alive
             else:
 
                 #i think it works
@@ -127,28 +130,78 @@ def player_knight(dragon_health,attack_deck,magic_deck,player_health,k_shield,p_
                         s_temp -= num3
                         print(f"Your shield weakens from {k_shield} to {s_temp}")
                         k_shield = s_temp
-                        player_health -= num3
                 else:
                     player_health -= num3
                     print(f"You sneak behind the dragon. It notices and attacks you instead, dealing {num3} damage to you. You are now at {player_health} health.")
                     if player_health <= 0:
                         p_alive = False
-                return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive
+                        k_alive = False
+                        print("The dragon finishes you off, you are dead.")
+                return dragon_health, k_attack, attack_deck, magic_deck, player_health, k_shield, p_alive,k_alive
         else:
-            choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
+            choice = input(f"\nINVALID INPUT\nWhat move are you doing for this turn\t[Basic Attack, Sleep, Shield, Sneak Attack]\nIf you would like a description, type 'description': ")
             choice = choice.lower()
+
+
+
+
+
+def player_healer(dragon_health, attack_deck, healer_deck, player_health, h_shield, p_alive, knight_health, wizard_health, gnome_health, h_alive):
+    choice = input(f"What move are you doing for this turn\t[Basic Attack, Sleep, Heal, Resurrect, Group Heal, Slice]\nIf you would like a description, type 'description': ")
+    choice = choice.lower()
+    if choice == "basic attack":
+        if len(attack_deck) <= 0:
+            attack_deck = [2,3,4,5,6,7,8,9,10,11,12,13,2,3,4,5,6,7,8,9,10,11,12,13]
+        num = attack_deck.pop(random.randrange(len(attack_deck)))
+        num -= 2
+        dragon_health = dragon_health - num
+        print(f"You pull out a  trusty old stick in your pocket and attack the dragon, taking off {num} health.")
+        h_attack = num
+        return dragon_health, attack_deck, healer_deck, player_health, h_shield, p_alive, knight_health, wizard_health, gnome_health, h_attack, h_alive
+    elif choice == "sleep":
+        player_health += 5
+        if player_health > 80:
+            player_health = 80
+        print(f"You skip you turn, healing 5. You are now at {player_health} health.")
+        return dragon_health, attack_deck, healer_deck, player_health, h_shield, p_alive, knight_health, wizard_health, gnome_health, h_attack, h_alive
+    elif choice == "heal":
+        choice2 = input("Who would you like to heal? [Knight, Wizard, Gnome]: ")
+        choice2 = choice2.lower()
+        while True:
+            if choice2 == "knight":
+                if len(healer_deck) <= 0:
+                    healer_deck = [2,3,4,5,6,7,8,9,10,11,12,13]
+                heal = healer_deck.pop(random.randrange(len(healer_deck)))
+                knight_health += heal
+                if knight_health >= 70:
+                    knight_health = 70
+                print(f"You heal the Knight {heal} health. They are now at {knight_health} health.")
+                return dragon_health, attack_deck, healer_deck, player_health, h_shield, p_alive, knight_health, wizard_health, gnome_health, h_attack, h_alive
+            elif choice2 == "wizard":
+                pass
+            elif choice2 == "gnome":
+                pass
+            else:
+                choice2 = input("\nINVALID INPUT\nWho would you like to heal? [Knight, Wizard, Gnome]: ")
+                choice2 = choice2.lower()
+
+    
+
 
 
 
 
             
 while dragon_health > 0:
+
     if player_num == 1:
-        if p_alive == True
+        if p_alive == True:
             if order[0] == "Knight":
-                dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive)
-            else:
-                dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive)
+                dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive,k_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive,k_alive)
+            else: #Testing purposes
+                dragon_health, k_attack, attack_deck, magic_deck, knight_health, k_shield, p_alive,k_alive = player_knight(dragon_health, attack_deck, magic_deck, knight_health,k_shield,p_alive,k_alive)
         else:
+            print("You are dead, and dead people can't fight dragons.")
     else:
         pass
+    print("done")
